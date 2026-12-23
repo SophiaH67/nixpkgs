@@ -70,7 +70,7 @@ in
     in
     ''
       machineSqlite.wait_for_unit("pocket-id.service")
-      machineSqlite.wait_until_succeeds("curl -sf http://localhost:${toString settingsSqlite.PORT}/healthz")
+      machineSqlite.wait_for_open_port(${toString settingsSqlite.PORT})
 
       backend_status = machineSqlite.succeed("curl -L -o /tmp/backend-output -w '%{http_code}' http://localhost:${toString settingsSqlite.PORT}/api/users/me")
       assert backend_status == "401"
@@ -81,7 +81,7 @@ in
 
 
       machinePostgres.wait_for_unit("pocket-id.service")
-      machinePostgres.wait_until_succeeds("curl -sf http://localhost:${toString settingsPostgres.PORT}/healthz")
+      machinePostgres.wait_for_open_port(${toString settingsPostgres.PORT})
 
       backend_status = machinePostgres.succeed("curl -L -o /tmp/backend-output -w '%{http_code}' http://localhost:${toString settingsPostgres.PORT}/api/users/me")
       assert backend_status == "401"
